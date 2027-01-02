@@ -110,7 +110,7 @@ namespace LogicBuilder.App.Bsl.Utils
                 (
                     _mappingOperations.MapToOperator(request.Selector ?? throw new InvalidOperationException($"Selector is required.")),
                     request.SelectExpandDefinition == null ? null : _mappingOperations.MapExpansion(request.SelectExpandDefinition)
-                )!,//List query does not return null
+                ),
                 Success = true
             };
         }

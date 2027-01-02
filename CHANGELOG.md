@@ -1,3 +1,4 @@
+* 2027-01-02 - AB#300: Resolve Sonar issue.
 * 2027-01-02 - AB#300: Add GetSingleValue to IRequestHelper.
 * 2026-09-03 - AB#223: Revisit database test fixture to use shared container and new databse per test.
 * 2026-09-03 - AB#223: Fix dotnet-sonarscanner report paths.
