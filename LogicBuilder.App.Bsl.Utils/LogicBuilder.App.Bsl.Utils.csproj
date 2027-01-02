@@ -33,7 +33,7 @@
 	</ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="LogicBuilder.App.Bsl.Business" Version="1.0.4-alpha.0.2" />
+    <PackageReference Include="LogicBuilder.App.Bsl.Business" Version="1.1.0" />
     <PackageReference Include="LogicBuilder.App.Utils" Version="1.0.9" />
     <PackageReference Include="LogicBuilder.EntityFrameworkCore" Version="9.1.0" />
 		<PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="All" />

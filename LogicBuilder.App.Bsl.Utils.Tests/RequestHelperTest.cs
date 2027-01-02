@@ -1143,7 +1143,7 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
         }
 
         [Fact]
-        public async Task GetsingleVlaue_Returns_Expected_Value_For_Average_Of_Cource_Operand()
+        public async Task GetsingleVlaue_Returns_Expected_Value_For_Average_Of_Source_Operand()
         {
             //arrange
             var bodyParameter = new AverageDescriptor
