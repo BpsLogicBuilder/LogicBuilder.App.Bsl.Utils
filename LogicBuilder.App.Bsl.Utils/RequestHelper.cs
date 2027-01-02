@@ -98,6 +98,36 @@ namespace LogicBuilder.App.Bsl.Utils
             };
         }
 
+        public async Task<GetSingleValueResponse> GetSingleValue(GetSingleValueRequest request)
+        {
+            MethodInfo methodInfo = GetMethodInfo(nameof(GetSingleValue)).MakeGenericMethod
+            (
+                Type.GetType(request.ModelType ?? "") ?? throw new InvalidOperationException($"Model type {request.ModelType} is invalid. Provide a valid asembly qualified type name."),
+                Type.GetType(request.DataType ?? "") ?? throw new InvalidOperationException($"Data type {request.DataType} is invalid. Provide a valid asembly qualified type name."),
+                Type.GetType(request.ModelReturnType ?? "") ?? throw new InvalidOperationException($"Model return type {request.ModelReturnType} is invalid. Provide a valid asembly qualified type name."),
+                Type.GetType(request.DataReturnType ?? "") ?? throw new InvalidOperationException($"Data return type {request.DataReturnType} is invalid. Provide a valid asembly qualified type name.")
+            );
+
+            return await(Task<GetSingleValueResponse>)(methodInfo.Invoke(this, [request])!);//Generic GetSingleValueResponse never returns null
+        }
+
+#pragma warning disable S2436
+        public async Task<GetSingleValueResponse> GetSingleValue<TModel, TData, TModelReturn, TDataReturn>(GetSingleValueRequest request)//NOSSONAR needed for mapping
+            where TModel : BaseModel
+            where TData : BaseData
+#pragma warning restore S2436
+        {
+            return new GetSingleValueResponse
+            {
+                Value = await Query<TModel, TData, TModelReturn, TDataReturn>
+                (
+                    _mappingOperations.MapToOperator(request.Selector ?? throw new InvalidOperationException($"Selector is required.")),
+                    request.SelectExpandDefinition == null ? null : _mappingOperations.MapExpansion(request.SelectExpandDefinition)
+                ),
+                Success = true
+            };
+        }
+
         private static MethodInfo GetMethodInfo(string methodName)
            => typeof(RequestHelper).GetMethods().Single(m => m.Name == methodName && m.IsGenericMethod);
 

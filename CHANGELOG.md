@@ -1,3 +1,8 @@
+* 2027-01-02 - AB#300: Referencing the latest LogicBuilder.App.Bsl.Business.
+* 2027-01-02 - AB#300: Non generic overload for GetSingleValue.
+* 2027-01-02 - AB#300: Force GitHub packages version to increment by commit.
+* 2027-01-02 - AB#300: Resolve Sonar issue.
+* 2027-01-02 - AB#300: Add GetSingleValue to IRequestHelper.
 * 2026-09-03 - AB#223: Revisit database test fixture to use shared container and new databse per test.
 * 2026-09-03 - AB#223: Fix dotnet-sonarscanner report paths.
 * 2026-09-03 - AB#223: Moving classes used by Logic Builder to shared library.
