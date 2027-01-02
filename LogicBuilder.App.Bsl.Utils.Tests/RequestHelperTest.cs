@@ -12,6 +12,7 @@ using LogicBuilder.EntityFrameworkCore.Repositories;
 using LogicBuilder.Expressions.Utils.ExpansionDescriptors;
 using LogicBuilder.Expressions.Utils.ExpressionDescriptors;
 using LogicBuilder.Expressions.Utils.Strutures;
+using LogicBuilder.Forms.Parameters.Expressions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -66,7 +67,7 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
             );
 
             //assert
-            AssertFilterStringIsCorrect(expression, "q => Convert(q.OrderBy(d => d.Name).Select(d => new LookUpsModel() {NumericValue = Convert(d.DepartmentID), Text = d.Name}))");
+            AssertExpressionStringIsCorrect(expression, "q => Convert(q.OrderBy(d => d.Name).Select(d => new LookUpsModel() {NumericValue = Convert(d.DepartmentID), Text = d.Name}))");
             Assert.Equal(4, result.List.Count());
         }
 
@@ -98,7 +99,7 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
             );
 
             //assert
-            AssertFilterStringIsCorrect(expression, "q => Convert(q.OrderBy(d => d.Title))");
+            AssertExpressionStringIsCorrect(expression, "q => Convert(q.OrderBy(d => d.Title))");
             Assert.Equal(7, result.List.Count());
         }
 
@@ -130,7 +131,7 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
             );
 
             //assert
-            AssertFilterStringIsCorrect(expression, "q => Convert(q.OrderBy(d => d.FullName).Take(2))");
+            AssertExpressionStringIsCorrect(expression, "q => Convert(q.OrderBy(d => d.FullName).Take(2))");
             Assert.Equal(2, result.List.Count());
         }
 
@@ -167,7 +168,7 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
             )).Entity!;
 
             //assert
-            AssertFilterStringIsCorrect(expression, "q => (q.Name == \"Engineering\")");
+            AssertExpressionStringIsCorrect(expression, "q => (q.Name == \"Engineering\")");
             Assert.Single(entity.Courses!);
         }
 
@@ -206,7 +207,7 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
             )).Entity!;
 
             //assert
-            AssertFilterStringIsCorrect(expression, "q => (q.DepartmentID == 2)");
+            AssertExpressionStringIsCorrect(expression, "q => (q.DepartmentID == 2)");
             Assert.Equal(2, entity.Courses!.Count);
         }
 
@@ -234,7 +235,7 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
             )).List;
 
             //assert
-            AssertFilterStringIsCorrect(expression, "q => Convert(q.OrderBy(d => d.Name).Select(d => new DepartmentModel() {DepartmentID = d.DepartmentID, Name = d.Name}))");
+            AssertExpressionStringIsCorrect(expression, "q => Convert(q.OrderBy(d => d.Name).Select(d => new DepartmentModel() {DepartmentID = d.DepartmentID, Name = d.Name}))");
             Assert.Equal(4, list.Count());
         }
 
@@ -270,7 +271,7 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
             )).List.Cast<DepartmentModel>().ToList();
 
             //assert
-            AssertFilterStringIsCorrect(expression, "q => Convert(q.OrderBy(d => d.Name))");
+            AssertExpressionStringIsCorrect(expression, "q => Convert(q.OrderBy(d => d.Name))");
             Assert.Equal(4, list.Count);
             Assert.True(list.All(d => d.Courses!.Count != 0));
         }
@@ -299,7 +300,7 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
             )).List;
 
             //assert
-            AssertFilterStringIsCorrect(expression, "q => Convert(q.OrderBy(d => d.FullName).Select(d => new InstructorModel() {ID = d.ID, FirstName = d.FirstName, LastName = d.LastName, FullName = d.FullName}))");
+            AssertExpressionStringIsCorrect(expression, "q => Convert(q.OrderBy(d => d.FullName).Select(d => new InstructorModel() {ID = d.ID, FirstName = d.FirstName, LastName = d.LastName, FullName = d.FullName}))");
             Assert.Equal(5, list.Count());
             Assert.Equal("Candace Kapoor", ((InstructorModel)list.First()).FullName);
         }
@@ -332,7 +333,7 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
             )).List;
 
             //assert
-            AssertFilterStringIsCorrect(expression, "q => Convert(q.Where(l => (l.ListName == \"Credits\")).OrderByDescending(l => l.NumericValue).Select(l => new LookUpsModel() {NumericValue = l.NumericValue, Text = l.Text}))");
+            AssertExpressionStringIsCorrect(expression, "q => Convert(q.Where(l => (l.ListName == \"Credits\")).OrderByDescending(l => l.NumericValue).Select(l => new LookUpsModel() {NumericValue = l.NumericValue, Text = l.Text}))");
             Assert.Equal(5, list.Count());
         }
 
@@ -360,7 +361,7 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
             );
 
             //assert
-            AssertFilterStringIsCorrect(expression, "q => Convert(q.Where(l => (l.ListName == \"Credits\")).OrderByDescending(l => l.NumericValue).Select(l => new LookUpsModel() {NumericValue = l.NumericValue, Text = l.Text}))");
+            AssertExpressionStringIsCorrect(expression, "q => Convert(q.Where(l => (l.ListName == \"Credits\")).OrderByDescending(l => l.NumericValue).Select(l => new LookUpsModel() {NumericValue = l.NumericValue, Text = l.Text}))");
             Assert.Equal(5, response.List.Count());
         }
 
@@ -392,7 +393,7 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
             )).List.ToList();
 
             //assert
-            AssertFilterStringIsCorrect(expression, "q => q.GroupBy(item => item.EnrollmentDate).OrderByDescending(group => group.Key).Select(sel => new LookUpsModel() {DateTimeValue = sel.Key, NumericValue = Convert(sel.AsQueryable().Count())})");
+            AssertExpressionStringIsCorrect(expression, "q => q.GroupBy(item => item.EnrollmentDate).OrderByDescending(group => group.Key).Select(sel => new LookUpsModel() {DateTimeValue = sel.Key, NumericValue = Convert(sel.AsQueryable().Count())})");
             Assert.Equal(6, list.Count);
         }
 
@@ -702,7 +703,7 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
             );
 
             //assert
-            AssertFilterStringIsCorrect(expression, "q => Convert(q.OrderBy(d => d.Name))");
+            AssertExpressionStringIsCorrect(expression, "q => Convert(q.OrderBy(d => d.Name))");
             Assert.True(result.Success);
             Assert.Equal(4, result.List.Count());
         }
@@ -733,7 +734,7 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
             );
 
             //assert
-            AssertFilterStringIsCorrect(expression, "q => Convert(q.OrderBy(d => d.Name))");
+            AssertExpressionStringIsCorrect(expression, "q => Convert(q.OrderBy(d => d.Name))");
             Assert.True(result.Success);
             Assert.Equal(4, result.List.Count());
         }
@@ -845,7 +846,7 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
             )).Entity!;
 
             //assert
-            AssertFilterStringIsCorrect(expression, "q => (q.DepartmentID == 1)");
+            AssertExpressionStringIsCorrect(expression, "q => (q.DepartmentID == 1)");
             Assert.NotNull(entity);
             Assert.Equal(1, entity.DepartmentID);
         }
@@ -957,7 +958,7 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
             )).List;
 
             //assert
-            AssertFilterStringIsCorrect(expression, "q => Convert(q.OrderBy(d => d.Name).Select(d => new DepartmentModel() {DepartmentID = d.DepartmentID, Name = d.Name}))");
+            AssertExpressionStringIsCorrect(expression, "q => Convert(q.OrderBy(d => d.Name).Select(d => new DepartmentModel() {DepartmentID = d.DepartmentID, Name = d.Name}))");
             Assert.Equal(4, list.Count());
         }
 
@@ -1137,9 +1138,381 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
             );
 
             //assert
-            AssertFilterStringIsCorrect(expression, "q => (q.DepartmentID == 999)");
+            AssertExpressionStringIsCorrect(expression, "q => (q.DepartmentID == 999)");
             Assert.True(response.Success);
             Assert.Null(response.Entity);
+        }
+
+        [Fact]
+        public async Task GetsingleVlaue_Returns_Expected_Value_For_Average_Of_Cource_Operand()
+        {
+            //arrange
+            var bodyParameter = new AverageDescriptor
+            (
+                new SelectDescriptor
+                (
+                    new ParameterDescriptor("$it"),
+                    new MemberSelectorDescriptor("DepartmentID", new ParameterDescriptor("a")),
+                    "a"
+                )
+            );
+            var selectorLambdaOperatorDescriptor = GetExpressionDescriptor<IQueryable<DepartmentModel>, double>
+            (
+                bodyParameter,
+                "$it"
+            );
+
+            IMappingOperations mappingOperationOptions = serviceProvider!.GetRequiredService<IMappingOperations>();
+            IRequestHelper requestHelper = serviceProvider!.GetRequiredService<IRequestHelper>();
+
+            //act
+            var expression = mappingOperationOptions.MapToOperator(selectorLambdaOperatorDescriptor).Build();
+            var result = await requestHelper.GetSingleValue<DepartmentModel, Department, double, double>
+            (
+                new Business.Requests.GetSingleValueRequest
+                {
+                    Selector = selectorLambdaOperatorDescriptor,
+                    SelectExpandDefinition = null
+                }
+            );
+
+            //assert
+            AssertExpressionStringIsCorrect(expression, "$it => $it.Select(a => a.DepartmentID).Average()");
+            Assert.Equal(2.5, result.Value);
+        }
+
+        [Fact]
+        public async Task GetsingleVlaue_Returns_Expected_Value_For_Average_Of_Selected_Result()
+        {
+            //arrange
+            var bodyParameter = new AverageDescriptor
+            (
+                new ParameterDescriptor("$it"),
+                new MemberSelectorDescriptor("DepartmentID", new ParameterDescriptor("a")),
+                "a"
+            );
+
+            var selectorLambdaOperatorDescriptor = GetExpressionDescriptor<IQueryable<DepartmentModel>, double>
+            (
+                bodyParameter,
+                "$it"
+            );
+
+            IMappingOperations mappingOperationOptions = serviceProvider!.GetRequiredService<IMappingOperations>();
+            IRequestHelper requestHelper = serviceProvider!.GetRequiredService<IRequestHelper>();
+
+            //act
+            var expression = mappingOperationOptions.MapToOperator(selectorLambdaOperatorDescriptor).Build();
+            var result = await requestHelper.GetSingleValue<DepartmentModel, Department, double, double>
+            (
+                new Business.Requests.GetSingleValueRequest
+                {
+                    Selector = selectorLambdaOperatorDescriptor,
+                    SelectExpandDefinition = null
+                }
+            );
+
+            //assert
+            AssertExpressionStringIsCorrect(expression, "$it => $it.Average(a => a.DepartmentID)");
+            Assert.Equal(2.5, result.Value);
+        }
+
+        [Fact]
+        public async Task GetsingleVlaue_Returns_Expected_Value_For_Filtered_Count()
+        {
+            //arrange
+            var bodyParameter = new CountDescriptor
+            (
+                new ParameterDescriptor("$it"),
+                new EqualsBinaryDescriptor
+                (
+                    new MemberSelectorDescriptor("DepartmentID", new ParameterDescriptor("a")),
+                    new ConstantDescriptor(1)
+                ),
+                "a"
+            );
+            var selectorLambdaOperatorDescriptor = GetExpressionDescriptor<IQueryable<DepartmentModel>, int>
+            (
+                bodyParameter,
+                "$it"
+            );
+
+            IMappingOperations mappingOperationOptions = serviceProvider!.GetRequiredService<IMappingOperations>();
+            IRequestHelper requestHelper = serviceProvider!.GetRequiredService<IRequestHelper>();
+
+            //act
+            var expression = mappingOperationOptions.MapToOperator(selectorLambdaOperatorDescriptor).Build();
+            var result = await requestHelper.GetSingleValue<DepartmentModel, Department, int, int>
+            (
+                new Business.Requests.GetSingleValueRequest
+                {
+                    Selector = selectorLambdaOperatorDescriptor,
+                    SelectExpandDefinition = null
+                }
+            );
+
+            //assert
+            AssertExpressionStringIsCorrect(expression, "$it => $it.Count(a => (a.DepartmentID == 1))");
+            Assert.Equal(1, result.Value);
+        }
+
+        [Fact]
+        public async Task GetsingleVlaue_Returns_Expected_Value_For_Count()
+        {
+            //arrange
+            var bodyParameter = new CountDescriptor
+            (
+                new ParameterDescriptor("$it")
+            );
+            var selectorLambdaOperatorDescriptor = GetExpressionDescriptor<IQueryable<DepartmentModel>, int>
+            (
+                bodyParameter,
+                "$it"
+            );
+
+            IMappingOperations mappingOperationOptions = serviceProvider!.GetRequiredService<IMappingOperations>();
+            IRequestHelper requestHelper = serviceProvider!.GetRequiredService<IRequestHelper>();
+
+            //act
+            var expression = mappingOperationOptions.MapToOperator(selectorLambdaOperatorDescriptor).Build();
+            var result = await requestHelper.GetSingleValue<DepartmentModel, Department, int, int>
+            (
+                new Business.Requests.GetSingleValueRequest
+                {
+                    Selector = selectorLambdaOperatorDescriptor,
+                    SelectExpandDefinition = null
+                }
+            );
+
+            //assert
+            AssertExpressionStringIsCorrect(expression, "$it => $it.Count()");
+            Assert.Equal(4, result.Value);
+        }
+
+        [Fact]
+        public async Task GetsingleVlaue_Returns_Expected_Value_For_Filtered_First()
+        {
+            //arrange
+            var bodyParameter = new FirstDescriptor
+            (
+                new ParameterDescriptor("$it"),
+                new EqualsBinaryDescriptor
+                (
+                    new MemberSelectorDescriptor("DepartmentID", new ParameterDescriptor("a")),
+                    new ConstantDescriptor(1)
+                ),
+                "a"
+            );
+            var selectorLambdaOperatorDescriptor = GetExpressionDescriptor<IQueryable<DepartmentModel>, DepartmentModel>
+            (
+                bodyParameter,
+                "$it"
+            );
+
+            IMappingOperations mappingOperationOptions = serviceProvider!.GetRequiredService<IMappingOperations>();
+            IRequestHelper requestHelper = serviceProvider!.GetRequiredService<IRequestHelper>();
+
+            //act
+            var expression = mappingOperationOptions.MapToOperator(selectorLambdaOperatorDescriptor).Build();
+            var result = await requestHelper.GetSingleValue<DepartmentModel, Department, DepartmentModel, Department>
+            (
+                new Business.Requests.GetSingleValueRequest
+                {
+                    Selector = selectorLambdaOperatorDescriptor,
+                    SelectExpandDefinition = null
+                }
+            );
+
+            //assert
+            AssertExpressionStringIsCorrect(expression, "$it => $it.First(a => (a.DepartmentID == 1))");
+            Assert.Equal(1, ((DepartmentModel)result.Value!).DepartmentID);
+        }
+
+        [Fact]
+        public async Task GetsingleVlaue_Returns_Expected_Value_For_First()
+        {
+            //arrange
+            var bodyParameter = new FirstDescriptor
+            (
+                new ParameterDescriptor("$it")
+            );
+            var selectorLambdaOperatorDescriptor = GetExpressionDescriptor<IQueryable<DepartmentModel>, DepartmentModel>
+            (
+                bodyParameter,
+                "$it"
+            );
+
+            IMappingOperations mappingOperationOptions = serviceProvider!.GetRequiredService<IMappingOperations>();
+            IRequestHelper requestHelper = serviceProvider!.GetRequiredService<IRequestHelper>();
+
+            //act
+            var expression = mappingOperationOptions.MapToOperator(selectorLambdaOperatorDescriptor).Build();
+            var result = await requestHelper.GetSingleValue<DepartmentModel, Department, DepartmentModel, Department>
+            (
+                new Business.Requests.GetSingleValueRequest
+                {
+                    Selector = selectorLambdaOperatorDescriptor,
+                    SelectExpandDefinition = null
+                }
+            );
+
+            //assert
+            AssertExpressionStringIsCorrect(expression, "$it => $it.First()");
+            Assert.NotNull(result.Value);
+        }
+
+        [Fact]
+        public async Task GetsingleVlaue_Returns_Expected_Null_Value_For_First_Or_Default_Filter_Mismatch()
+        {
+            //arrange
+            var bodyParameter = new FirstOrDefaultDescriptor
+            (
+                new ParameterDescriptor("$it"),
+                new EqualsBinaryDescriptor
+                (
+                    new MemberSelectorDescriptor("DepartmentID", new ParameterDescriptor("a")),
+                    new ConstantDescriptor(-1)
+                ),
+                "a"
+            );
+            var selectorLambdaOperatorDescriptor = GetExpressionDescriptor<IQueryable<DepartmentModel>, DepartmentModel>
+            (
+                bodyParameter,
+                "$it"
+            );
+
+            IMappingOperations mappingOperationOptions = serviceProvider!.GetRequiredService<IMappingOperations>();
+            IRequestHelper requestHelper = serviceProvider!.GetRequiredService<IRequestHelper>();
+
+            //act
+            var expression = mappingOperationOptions.MapToOperator(selectorLambdaOperatorDescriptor).Build();
+            var result = await requestHelper.GetSingleValue<DepartmentModel, Department, DepartmentModel, Department>
+            (
+                new Business.Requests.GetSingleValueRequest
+                {
+                    Selector = selectorLambdaOperatorDescriptor,
+                    SelectExpandDefinition = null
+                }
+            );
+
+            //assert
+            AssertExpressionStringIsCorrect(expression, "$it => $it.FirstOrDefault(a => (a.DepartmentID == -1))");
+            Assert.Null(result.Value);
+        }
+
+        [Fact]
+        public async Task GetsingleVlaue_Returns_Expected_Value_For_First_Or_Default_Filter_Match()
+        {
+            //arrange
+            var bodyParameter = new FirstOrDefaultDescriptor
+            (
+                new ParameterDescriptor("$it"),
+                new EqualsBinaryDescriptor
+                (
+                    new MemberSelectorDescriptor("DepartmentID", new ParameterDescriptor("a")),
+                    new ConstantDescriptor(1)
+                ),
+                "a"
+            );
+            var selectorLambdaOperatorDescriptor = GetExpressionDescriptor<IQueryable<DepartmentModel>, DepartmentModel>
+            (
+                bodyParameter,
+                "$it"
+            );
+
+            IMappingOperations mappingOperationOptions = serviceProvider!.GetRequiredService<IMappingOperations>();
+            IRequestHelper requestHelper = serviceProvider!.GetRequiredService<IRequestHelper>();
+
+            //act
+            var expression = mappingOperationOptions.MapToOperator(selectorLambdaOperatorDescriptor).Build();
+            var result = await requestHelper.GetSingleValue<DepartmentModel, Department, DepartmentModel, Department>
+            (
+                new Business.Requests.GetSingleValueRequest
+                {
+                    Selector = selectorLambdaOperatorDescriptor,
+                    SelectExpandDefinition = null
+                }
+            );
+
+            //assert
+            AssertExpressionStringIsCorrect(expression, "$it => $it.FirstOrDefault(a => (a.DepartmentID == 1))");
+            Assert.Equal(1, ((DepartmentModel)result.Value!).DepartmentID);
+        }
+
+        [Fact]
+        public async Task GetsingleVlaue_Returns_Expected_Value_For_First_Or_Default()
+        {
+            //arrange
+            var bodyParameter = new FirstOrDefaultDescriptor
+            (
+                new ParameterDescriptor("$it")
+            );
+            var selectorLambdaOperatorDescriptor = GetExpressionDescriptor<IQueryable<DepartmentModel>, DepartmentModel>
+            (
+                bodyParameter,
+                "$it"
+            );
+
+            IMappingOperations mappingOperationOptions = serviceProvider!.GetRequiredService<IMappingOperations>();
+            IRequestHelper requestHelper = serviceProvider!.GetRequiredService<IRequestHelper>();
+
+            //act
+            var expression = mappingOperationOptions.MapToOperator(selectorLambdaOperatorDescriptor).Build();
+            var result = await requestHelper.GetSingleValue<DepartmentModel, Department, DepartmentModel, Department>
+            (
+                new Business.Requests.GetSingleValueRequest
+                {
+                    Selector = selectorLambdaOperatorDescriptor,
+                    SelectExpandDefinition = null
+                }
+            );
+
+            //assert
+            AssertExpressionStringIsCorrect(expression, "$it => $it.FirstOrDefault()");
+            Assert.NotNull(result.Value);
+        }
+
+        [Fact]
+        public async Task GetsingleVlaue_Returns_Expected_Value_For_Count_Of_Grouped_Query()
+        {
+            //arrange
+            var bodyParameter = new CountDescriptor
+            (
+                new SelectDescriptor
+                (
+                    new GroupByDescriptor
+                    (
+                        new ParameterDescriptor("$it"),
+                        new MemberSelectorDescriptor("DepartmentID", new ParameterDescriptor("a")),
+                        "a"
+                    ),
+                    new MemberSelectorDescriptor("Key", new ParameterDescriptor("b")),
+                    "b"
+                )
+            );
+            var selectorLambdaOperatorDescriptor = GetExpressionDescriptor<IQueryable<CourseModel>, int>
+            (
+                bodyParameter,
+                "$it"
+            );
+
+            IMappingOperations mappingOperationOptions = serviceProvider!.GetRequiredService<IMappingOperations>();
+            IRequestHelper requestHelper = serviceProvider!.GetRequiredService<IRequestHelper>();
+
+            //act
+            var expression = mappingOperationOptions.MapToOperator(selectorLambdaOperatorDescriptor).Build();
+            var result = await requestHelper.GetSingleValue<CourseModel, Course, int, int>
+            (
+                new Business.Requests.GetSingleValueRequest
+                {
+                    Selector = selectorLambdaOperatorDescriptor,
+                    SelectExpandDefinition = null
+                }
+            );
+
+            //assert
+            AssertExpressionStringIsCorrect(expression, "$it => $it.GroupBy(a => a.DepartmentID).Select(b => b.Key).Count()");
+            Assert.Equal(4, result.Value);
         }
 
         private static SelectorLambdaDescriptor GetExpressionDescriptor<T, TResult>(DescriptorBase selectorBody, string parameterName = "$it")
@@ -1148,7 +1521,7 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
         private static FilterLambdaDescriptor GetFilterExpressionDescriptor<T>(DescriptorBase filterBody, string parameterName = "$it")
             => new(filterBody, typeof(T).AssemblyQualifiedName!, parameterName);
 
-        private static void AssertFilterStringIsCorrect(Expression expression, string expected)
+        private static void AssertExpressionStringIsCorrect(Expression expression, string expected)
         {
             AssertStringIsCorrect(ExpressionStringBuilder.ToString(expression));
 

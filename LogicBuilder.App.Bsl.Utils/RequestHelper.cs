@@ -98,6 +98,23 @@ namespace LogicBuilder.App.Bsl.Utils
             };
         }
 
+#pragma warning disable S2436
+        public async Task<GetSingleValueResponse> GetSingleValue<TModel, TData, TModelReturn, TDataReturn>(GetSingleValueRequest request)//NOSSONAR needed for mapping
+            where TModel : BaseModel
+            where TData : BaseData
+#pragma warning restore S2436
+        {
+            return new GetSingleValueResponse
+            {
+                Value = await Query<TModel, TData, TModelReturn, TDataReturn>
+                (
+                    _mappingOperations.MapToOperator(request.Selector ?? throw new InvalidOperationException($"Selector is required.")),
+                    request.SelectExpandDefinition == null ? null : _mappingOperations.MapExpansion(request.SelectExpandDefinition)
+                )!,//List query does not return null
+                Success = true
+            };
+        }
+
         private static MethodInfo GetMethodInfo(string methodName)
            => typeof(RequestHelper).GetMethods().Single(m => m.Name == methodName && m.IsGenericMethod);
 

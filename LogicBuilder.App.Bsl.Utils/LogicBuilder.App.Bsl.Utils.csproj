@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+		<TargetFrameworks>net10.0;net11.0</TargetFrameworks>
 		<PackageId>LogicBuilder.App.Bsl.Utils</PackageId>
 		<Authors>BlaiseD</Authors>
 		<LangVersion>latest</LangVersion>
@@ -13,7 +13,7 @@
 		<EmbedUntrackedSources>true</EmbedUntrackedSources>
 		<Description>This library handles query requests which includes data defined filters, expansions with specified entity and model types.  Related components dynamically generate and execute the queries.</Description>
 		<PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
-		<PackageReleaseNotes>Making NuGet one of the release feeds.</PackageReleaseNotes>
+		<PackageReleaseNotes>Adding GetSingleValue to IRequestHelper.</PackageReleaseNotes>
 		<PackageTags>linq expressions</PackageTags>
 		<Copyright>Copyright © BPS 2026</Copyright>
 		<RepositoryUrl>https://github.com/BpsLogicBuilder/LogicBuilder.App.Bsl.Utils</RepositoryUrl>
@@ -21,7 +21,6 @@
 		<PackageProjectUrl>https://github.com/BpsLogicBuilder/LogicBuilder</PackageProjectUrl>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageIcon>icon.png</PackageIcon>
-		<AssemblyOriginatorKeyFile>..\LogicBuilder.Rules.snk</AssemblyOriginatorKeyFile>
 		<SignAssembly>true</SignAssembly>
 		<MinVerTagPrefix>v</MinVerTagPrefix>
 		<Deterministic>true</Deterministic>
@@ -34,11 +33,11 @@
 	</ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="LogicBuilder.App.Bsl.Business" Version="1.0.3" />
-    <PackageReference Include="LogicBuilder.App.Utils" Version="1.0.7" />
-    <PackageReference Include="LogicBuilder.EntityFrameworkCore" Version="8.0.3" />
-		<PackageReference Include="Microsoft.SourceLink.GitHub" Version="10.0.400" PrivateAssets="All" />
-		<PackageReference Include="MinVer" Version="7.0.0">
+    <PackageReference Include="LogicBuilder.App.Bsl.Business" Version="1.0.4-alpha.0.2" />
+    <PackageReference Include="LogicBuilder.App.Utils" Version="1.0.9" />
+    <PackageReference Include="LogicBuilder.EntityFrameworkCore" Version="9.1.0" />
+		<PackageReference Include="Microsoft.SourceLink.GitHub" Version="11.0.101" PrivateAssets="All" />
+		<PackageReference Include="MinVer" Version="8.0.0">
 			<PrivateAssets>all</PrivateAssets>
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
