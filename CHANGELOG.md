@@ -1,3 +1,4 @@
+* 2027-01-02 - AB#300: Non generic overload for GetSingleValue.
 * 2027-01-02 - AB#300: Force GitHub packages version to increment by commit.
 * 2027-01-02 - AB#300: Resolve Sonar issue.
 * 2027-01-02 - AB#300: Add GetSingleValue to IRequestHelper.

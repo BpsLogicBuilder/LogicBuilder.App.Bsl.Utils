@@ -12,7 +12,6 @@ using LogicBuilder.EntityFrameworkCore.Repositories;
 using LogicBuilder.Expressions.Utils.ExpansionDescriptors;
 using LogicBuilder.Expressions.Utils.ExpressionDescriptors;
 using LogicBuilder.Expressions.Utils.Strutures;
-using LogicBuilder.Forms.Parameters.Expressions;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using System;
@@ -1167,12 +1166,15 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
 
             //act
             var expression = mappingOperationOptions.MapToOperator(selectorLambdaOperatorDescriptor).Build();
-            var result = await requestHelper.GetSingleValue<DepartmentModel, Department, double, double>
+            var result = await requestHelper.GetSingleValue
             (
                 new Business.Requests.GetSingleValueRequest
                 {
                     Selector = selectorLambdaOperatorDescriptor,
-                    SelectExpandDefinition = null
+                    ModelType = typeof(DepartmentModel).AssemblyQualifiedName,
+                    DataType = typeof(Department).AssemblyQualifiedName,
+                    ModelReturnType = typeof(double).AssemblyQualifiedName,
+                    DataReturnType = typeof(double).AssemblyQualifiedName
                 }
             );
 
@@ -1203,12 +1205,15 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
 
             //act
             var expression = mappingOperationOptions.MapToOperator(selectorLambdaOperatorDescriptor).Build();
-            var result = await requestHelper.GetSingleValue<DepartmentModel, Department, double, double>
+            var result = await requestHelper.GetSingleValue
             (
                 new Business.Requests.GetSingleValueRequest
                 {
                     Selector = selectorLambdaOperatorDescriptor,
-                    SelectExpandDefinition = null
+                    ModelType = typeof(DepartmentModel).AssemblyQualifiedName,
+                    DataType = typeof(Department).AssemblyQualifiedName,
+                    ModelReturnType = typeof(double).AssemblyQualifiedName,
+                    DataReturnType = typeof(double).AssemblyQualifiedName
                 }
             );
 
@@ -1242,12 +1247,15 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
 
             //act
             var expression = mappingOperationOptions.MapToOperator(selectorLambdaOperatorDescriptor).Build();
-            var result = await requestHelper.GetSingleValue<DepartmentModel, Department, int, int>
+            var result = await requestHelper.GetSingleValue
             (
                 new Business.Requests.GetSingleValueRequest
                 {
                     Selector = selectorLambdaOperatorDescriptor,
-                    SelectExpandDefinition = null
+                    ModelType = typeof(DepartmentModel).AssemblyQualifiedName,
+                    DataType = typeof(Department).AssemblyQualifiedName,
+                    ModelReturnType = typeof(int).AssemblyQualifiedName,
+                    DataReturnType = typeof(int).AssemblyQualifiedName
                 }
             );
 
@@ -1275,12 +1283,15 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
 
             //act
             var expression = mappingOperationOptions.MapToOperator(selectorLambdaOperatorDescriptor).Build();
-            var result = await requestHelper.GetSingleValue<DepartmentModel, Department, int, int>
+            var result = await requestHelper.GetSingleValue
             (
                 new Business.Requests.GetSingleValueRequest
                 {
                     Selector = selectorLambdaOperatorDescriptor,
-                    SelectExpandDefinition = null
+                    ModelType = typeof(DepartmentModel).AssemblyQualifiedName,
+                    DataType = typeof(Department).AssemblyQualifiedName,
+                    ModelReturnType = typeof(int).AssemblyQualifiedName,
+                    DataReturnType = typeof(int).AssemblyQualifiedName
                 }
             );
 
@@ -1314,12 +1325,15 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
 
             //act
             var expression = mappingOperationOptions.MapToOperator(selectorLambdaOperatorDescriptor).Build();
-            var result = await requestHelper.GetSingleValue<DepartmentModel, Department, DepartmentModel, Department>
+            var result = await requestHelper.GetSingleValue
             (
                 new Business.Requests.GetSingleValueRequest
                 {
                     Selector = selectorLambdaOperatorDescriptor,
-                    SelectExpandDefinition = null
+                    ModelType = typeof(DepartmentModel).AssemblyQualifiedName,
+                    DataType = typeof(Department).AssemblyQualifiedName,
+                    ModelReturnType = typeof(DepartmentModel).AssemblyQualifiedName,
+                    DataReturnType = typeof(Department).AssemblyQualifiedName
                 }
             );
 
@@ -1347,12 +1361,15 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
 
             //act
             var expression = mappingOperationOptions.MapToOperator(selectorLambdaOperatorDescriptor).Build();
-            var result = await requestHelper.GetSingleValue<DepartmentModel, Department, DepartmentModel, Department>
+            var result = await requestHelper.GetSingleValue
             (
                 new Business.Requests.GetSingleValueRequest
                 {
                     Selector = selectorLambdaOperatorDescriptor,
-                    SelectExpandDefinition = null
+                    ModelType = typeof(DepartmentModel).AssemblyQualifiedName,
+                    DataType = typeof(Department).AssemblyQualifiedName,
+                    ModelReturnType = typeof(DepartmentModel).AssemblyQualifiedName,
+                    DataReturnType = typeof(Department).AssemblyQualifiedName
                 }
             );
 
@@ -1391,7 +1408,10 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
                 new Business.Requests.GetSingleValueRequest
                 {
                     Selector = selectorLambdaOperatorDescriptor,
-                    SelectExpandDefinition = null
+                    ModelType = typeof(DepartmentModel).AssemblyQualifiedName,
+                    DataType = typeof(Department).AssemblyQualifiedName,
+                    ModelReturnType = typeof(DepartmentModel).AssemblyQualifiedName,
+                    DataReturnType = typeof(Department).AssemblyQualifiedName
                 }
             );
 
@@ -1425,12 +1445,15 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
 
             //act
             var expression = mappingOperationOptions.MapToOperator(selectorLambdaOperatorDescriptor).Build();
-            var result = await requestHelper.GetSingleValue<DepartmentModel, Department, DepartmentModel, Department>
+            var result = await requestHelper.GetSingleValue
             (
                 new Business.Requests.GetSingleValueRequest
                 {
                     Selector = selectorLambdaOperatorDescriptor,
-                    SelectExpandDefinition = null
+                    ModelType = typeof(DepartmentModel).AssemblyQualifiedName,
+                    DataType = typeof(Department).AssemblyQualifiedName,
+                    ModelReturnType = typeof(DepartmentModel).AssemblyQualifiedName,
+                    DataReturnType = typeof(Department).AssemblyQualifiedName
                 }
             );
 
@@ -1458,12 +1481,15 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
 
             //act
             var expression = mappingOperationOptions.MapToOperator(selectorLambdaOperatorDescriptor).Build();
-            var result = await requestHelper.GetSingleValue<DepartmentModel, Department, DepartmentModel, Department>
+            var result = await requestHelper.GetSingleValue
             (
                 new Business.Requests.GetSingleValueRequest
                 {
                     Selector = selectorLambdaOperatorDescriptor,
-                    SelectExpandDefinition = null
+                    ModelType = typeof(DepartmentModel).AssemblyQualifiedName,
+                    DataType = typeof(Department).AssemblyQualifiedName,
+                    ModelReturnType = typeof(DepartmentModel).AssemblyQualifiedName,
+                    DataReturnType = typeof(Department).AssemblyQualifiedName
                 }
             );
 
@@ -1501,18 +1527,169 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
 
             //act
             var expression = mappingOperationOptions.MapToOperator(selectorLambdaOperatorDescriptor).Build();
-            var result = await requestHelper.GetSingleValue<CourseModel, Course, int, int>
+            var result = await requestHelper.GetSingleValue
             (
                 new Business.Requests.GetSingleValueRequest
                 {
                     Selector = selectorLambdaOperatorDescriptor,
-                    SelectExpandDefinition = null
+                    ModelType = typeof(CourseModel).AssemblyQualifiedName,
+                    DataType = typeof(Course).AssemblyQualifiedName,
+                    ModelReturnType = typeof(int).AssemblyQualifiedName,
+                    DataReturnType = typeof(int).AssemblyQualifiedName
                 }
             );
 
             //assert
             AssertExpressionStringIsCorrect(expression, "$it => $it.GroupBy(a => a.DepartmentID).Select(b => b.Key).Count()");
             Assert.Equal(4, result.Value);
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("InvalidType")]
+        public async Task GetSingleValue_NonGeneric_With_Invalid_ModelType_Throws_InvalidOperationException(string? modelType)
+        {
+            //arrange
+            var bodyParameter = new FirstOrDefaultDescriptor
+            (
+                new ParameterDescriptor("$it")
+            );
+            var selectorLambdaOperatorDescriptor = GetExpressionDescriptor<IQueryable<DepartmentModel>, DepartmentModel>
+            (
+                bodyParameter,
+                "$it"
+            );
+
+            IRequestHelper requestHelper = serviceProvider!.GetRequiredService<IRequestHelper>();
+
+            //act & assert
+            var exception = await Assert.ThrowsAsync<InvalidOperationException>(async () =>
+                await requestHelper.GetSingleValue
+                (
+                    new Business.Requests.GetSingleValueRequest
+                    {
+                        Selector = selectorLambdaOperatorDescriptor,
+                        ModelType = modelType,
+                        DataType = typeof(Department).AssemblyQualifiedName,
+                        ModelReturnType = typeof(DepartmentModel).AssemblyQualifiedName,
+                        DataReturnType = typeof(Department).AssemblyQualifiedName
+                    }
+                )
+            );
+
+            Assert.Contains("Model type", exception.Message);
+            Assert.Contains("is invalid", exception.Message);
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("InvalidType")]
+        public async Task GetSingleValue_NonGeneric_With_Invalid_DataType_Throws_InvalidOperationException(string? dataType)
+        {
+            //arrange
+            var bodyParameter = new FirstOrDefaultDescriptor
+            (
+                new ParameterDescriptor("$it")
+            );
+            var selectorLambdaOperatorDescriptor = GetExpressionDescriptor<IQueryable<DepartmentModel>, DepartmentModel>
+            (
+                bodyParameter,
+                "$it"
+            );
+
+            IRequestHelper requestHelper = serviceProvider!.GetRequiredService<IRequestHelper>();
+
+            //act & assert
+            var exception = await Assert.ThrowsAsync<InvalidOperationException>(async () =>
+                await requestHelper.GetSingleValue
+                (
+                    new Business.Requests.GetSingleValueRequest
+                    {
+                        Selector = selectorLambdaOperatorDescriptor,
+                        ModelType = typeof(DepartmentModel).AssemblyQualifiedName,
+                        DataType = dataType,
+                        ModelReturnType = typeof(DepartmentModel).AssemblyQualifiedName,
+                        DataReturnType = typeof(Department).AssemblyQualifiedName
+                    }
+                )
+            );
+
+            Assert.Contains("Data type", exception.Message);
+            Assert.Contains("is invalid", exception.Message);
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("InvalidType")]
+        public async Task GetSingleValue_NonGeneric_With_Invalid_ModelReturnType_Throws_InvalidOperationException(string? modelReturnType)
+        {
+            //arrange
+            var bodyParameter = new FirstOrDefaultDescriptor
+            (
+                new ParameterDescriptor("$it")
+            );
+            var selectorLambdaOperatorDescriptor = GetExpressionDescriptor<IQueryable<DepartmentModel>, DepartmentModel>
+            (
+                bodyParameter,
+                "$it"
+            );
+
+            IRequestHelper requestHelper = serviceProvider!.GetRequiredService<IRequestHelper>();
+
+            //act & assert
+            var exception = await Assert.ThrowsAsync<InvalidOperationException>(async () =>
+                await requestHelper.GetSingleValue
+                (
+                    new Business.Requests.GetSingleValueRequest
+                    {
+                        Selector = selectorLambdaOperatorDescriptor,
+                        ModelType = typeof(DepartmentModel).AssemblyQualifiedName,
+                        DataType = typeof(Department).AssemblyQualifiedName,
+                        ModelReturnType = modelReturnType,
+                        DataReturnType = typeof(Department).AssemblyQualifiedName
+                    }
+                )
+            );
+
+            Assert.Contains("Model return type", exception.Message);
+            Assert.Contains("is invalid", exception.Message);
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData("InvalidType")]
+        public async Task GetSingleValue_NonGeneric_With_Invalid_DataReturnType_Throws_InvalidOperationException(string? dataReturnType)
+        {
+            //arrange
+            var bodyParameter = new FirstOrDefaultDescriptor
+            (
+                new ParameterDescriptor("$it")
+            );
+            var selectorLambdaOperatorDescriptor = GetExpressionDescriptor<IQueryable<DepartmentModel>, DepartmentModel>
+            (
+                bodyParameter,
+                "$it"
+            );
+
+            IRequestHelper requestHelper = serviceProvider!.GetRequiredService<IRequestHelper>();
+
+            //act & assert
+            var exception = await Assert.ThrowsAsync<InvalidOperationException>(async () =>
+                await requestHelper.GetSingleValue
+                (
+                    new Business.Requests.GetSingleValueRequest
+                    {
+                        Selector = selectorLambdaOperatorDescriptor,
+                        ModelType = typeof(DepartmentModel).AssemblyQualifiedName,
+                        DataType = typeof(Department).AssemblyQualifiedName,
+                        ModelReturnType = typeof(DepartmentModel).AssemblyQualifiedName,
+                        DataReturnType = dataReturnType
+                    }
+                )
+            );
+
+            Assert.Contains("Data return type", exception.Message);
+            Assert.Contains("is invalid", exception.Message);
         }
 
         private static SelectorLambdaDescriptor GetExpressionDescriptor<T, TResult>(DescriptorBase selectorBody, string parameterName = "$it")

@@ -32,7 +32,7 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
                 (
                     LogLevel.Information,
                     It.IsAny<EventId>(),
-                    It.Is<It.IsAnyType>((v, t) => v.ToString()!.Contains($"Write to log from workflow Log Message")),
+                    It.Is<It.IsAnyType>((v, t) => v!.ToString()!.Contains($"Write to log from workflow Log Message")),
                     It.IsAny<Exception>(),
                     It.IsAny<Func<It.IsAnyType, Exception, string>>()!
                 ), 
@@ -58,7 +58,7 @@ namespace LogicBuilder.App.Bsl.Utils.Tests
                 (
                     LogLevel.Information,
                     It.IsAny<EventId>(),
-                    It.Is<It.IsAnyType>((v, t) => v.ToString()!.Contains($"Write to log from workflow Log Message")),
+                    It.Is<It.IsAnyType>((v, t) => v!.ToString()!.Contains($"Write to log from workflow Log Message")),
                     It.IsAny<Exception>(),
                     It.IsAny<Func<It.IsAnyType, Exception, string>>()!
                 ),

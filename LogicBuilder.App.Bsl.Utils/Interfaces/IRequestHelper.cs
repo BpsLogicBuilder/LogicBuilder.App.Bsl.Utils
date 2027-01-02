@@ -15,6 +15,7 @@ namespace LogicBuilder.App.Bsl.Utils.Interfaces
         Task<GetListResponse> GetList(GetTypedListRequest request);
 #pragma warning disable S2436
         Task<GetListResponse> GetList<TModel, TData, TModelReturn, TDataReturn>(GetTypedListRequest request) where TModel : BaseModel where TData : BaseData; //NOSSONAR needed for mapping
+        Task<GetSingleValueResponse> GetSingleValue(GetSingleValueRequest request);
         Task<GetSingleValueResponse> GetSingleValue<TModel, TData, TModelReturn, TDataReturn>(GetSingleValueRequest request) where TModel : BaseModel where TData : BaseData; //NOSSONAR needed for mapping
 #pragma warning restore S2436
     }
